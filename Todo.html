@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>To-Do List</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        #box {
+            background-color: white;
+            width: 350px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px lightgray;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        #addTask {
+            width: 100%;
+            background-color: royalblue;
+            color: white;
+            border: none;
+            margin-bottom: 20px;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            border: 1px solid lightgray;
+            margin-bottom: 10px;
+        }
+
+        .delete {
+            background-color: crimson;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="box">
+        <h2>To-Do List</h2>
+        <input type="text" id="task" placeholder="Enter Task">
+        <button id="addTask">Add Task</button>
+        <ul id="taskList"></ul>
+    </div>
+    <script>
+
+        let tasks=JSON.parse(localStorage.getItem("tasks"))||[];
+        displayTask();
+
+        const btn=document.getElementById("addTask");
+
+        btn.addEventListener("click",addTask)
+        function addTask(){
+            const task=document.getElementById("task").value.trim();
+            if(task==""){
+                alert("Enter valid input");
+                return;
+            }
+            tasks.push(task);
+            localStorage.setItem("tasks",JSON.stringify(tasks))
+            displayTask()
+            document.getElementById("task").value=""
+        }
+        function displayTask(){
+            const list=document.getElementById("taskList");
+            list.innerHTML=""
+            for(let i=0;i<tasks.length;i++){
+                const li=document.createElement("li")
+                li.innerHTML=`${tasks[i]} <button class="delete" onclick=deleteTask(${i})>Delete</button>`
+                list.append(li)
+            }
+        }
+        function deleteTask(index){
+            tasks.splice(index,1);
+            localStorage.setItem("tasks",JSON.stringify(tasks));
+            displayTask()
+        }
+
+    </script>
+</body>
+
+</html>
